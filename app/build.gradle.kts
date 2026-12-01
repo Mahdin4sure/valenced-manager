@@ -19,19 +19,19 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.valenced.manager"
+        applicationId = "app.vendetta.manager"
         minSdk = 28
         targetSdk = 34
         versionName = version.toString()
         versionCode = versionName!!.removePrefix("v").split("-").first().replace(".", "").toInt()
 
-        buildConfigField("String", "MOD_NAME", "\"Valenced\"")
-        buildConfigField("String", "REPO", "\"Valenced/valenced\"")
+        buildConfigField("String", "MOD_NAME", "\"Vendetta\"")
+        buildConfigField("String", "REPO", "\"Mahdin4sure/valenced\"")
         buildConfigField("String", "BUNDLE_PUBLIC_KEY", "\"$patchesPublicKey\"")
         buildConfigField("String", "ORG_LINK", "\"https://github.com/Valenced\"")
         buildConfigField("String", "INVITE_LINK", "\"https://discord.com/invite/dtBTQHYSx4\"")
-        buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"app.valenced\"")
-        buildConfigField("int", "MODDED_APP_ICON", "0xFF37EBFF")
+        buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"app.vendetta\"")
+        buildConfigField("int", "MODDED_APP_ICON", "0xFF3AB8BA")
         buildConfigField("int", "MODDED_APP_ICON_ALPHA", "0xFFFBB33C")
         buildConfigField("int", "MODDED_APP_ICON_OTHER", "0xFFD3575E")
 
