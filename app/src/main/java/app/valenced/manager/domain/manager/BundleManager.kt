@@ -5,7 +5,9 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import android.os.Build
 import app.reseam.sdk.Compatibility
+import app.reseam.sdk.abiNamed
 import app.reseam.sdk.InspectRequest
 import app.reseam.sdk.Problem
 import app.reseam.sdk.Trust
@@ -115,6 +117,7 @@ class BundleManager(
             InspectRequest(
                 splitPaths = emptyList(),
                 bundlePaths = listOf(file.absolutePath),
+                deviceAbis = Build.SUPPORTED_ABIS.mapNotNull { abiNamed(it) },
                 trust = Trust(keys = listOfNotNull(BuildConfig.BUNDLE_PUBLIC_KEY.takeIf { release != null })),
             )
         )

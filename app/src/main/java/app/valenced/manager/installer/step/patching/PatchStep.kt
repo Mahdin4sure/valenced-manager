@@ -6,9 +6,11 @@ import app.reseam.sdk.PatchOutput
 import app.reseam.sdk.PatchRequest
 import app.reseam.sdk.PatchSelection
 import app.reseam.sdk.PatchStatus
+import app.reseam.sdk.abiNamed
 import app.reseam.sdk.RunEvent
 import app.reseam.sdk.Trust
 import app.reseam.sdk.patch
+import android.os.Build
 import app.valenced.manager.BuildConfig
 import app.valenced.manager.R
 import app.valenced.manager.domain.manager.BundleManager
@@ -60,6 +62,7 @@ class PatchStep(
             trust = Trust(keys = listOf(bundle.signer)),
             selection = selection(module),
             output = PatchOutput.SplitDir(outputDir.absolutePath),
+            deviceAbis = Build.SUPPORTED_ABIS.mapNotNull { abiNamed(it) },
             signing = Signer.keyFiles,
         )
 
@@ -87,6 +90,7 @@ class PatchStep(
 
     private fun Logger.log(event: RunEvent) = when (event) {
         is RunEvent.Info -> i(event.message)
+        is RunEvent.PhaseStarted -> d("Phase ${event.phase}")
         is RunEvent.PatchStarted -> d("Applying ${event.patch}")
         is RunEvent.PatchLog -> when (event.field0.level) {
             LogLevel.DEBUG -> d(event.field0.message)
