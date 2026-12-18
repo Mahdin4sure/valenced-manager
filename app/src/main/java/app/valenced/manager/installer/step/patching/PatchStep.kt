@@ -107,11 +107,11 @@ class PatchStep(
 
     private companion object {
         // Patches in the Valenced bundle
-        const val VALENCED = "Valenced"
+        const val VALENCED = "Vendetta"
         const val PACKAGE_NAME = "Change package name"
         const val APP_NAME = "Change app name"
         const val DEBUGGABLE = "Enable debugging"
-        const val ICON = "Valenced icon"
+        const val ICON = "Vendetta icon"
     }
 
 }
